@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DevOps Notes Vault</title>
+
+    <!-- Connect CSS file -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Website Header -->
+    <header class="header">
+        <div class="logo">DV</div>
+
+        <div>
+            <h1>DevOps Notes Vault</h1>
+            <p>Your personal DevOps learning library</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <div class="notice">
+            Your notes are stored locally in your browser.
+            No paid server or database is required.
+            Export backups regularly.
+        </div>
+
+        <!-- Search and Backup -->
+        <section class="toolbar">
+
+            <input
+                type="search"
+                id="searchInput"
+                placeholder="Search your DevOps notes..."
+            >
+
+            <select id="sortSelect">
+                <option value="newest">Newest First</option>
+                <option value="oldest">Oldest First</option>
+                <option value="name">Name A-Z</option>
+            </select>
+
+            <button id="backupButton">
+                Export Backup
+            </button>
+
+        </section>
+
+        <div class="layout">
+
+            <!-- Sidebar -->
+            <aside class="sidebar">
+
+                <h2>Categories</h2>
+
+                <button class="category active" data-category="All">
+                    All Notes
+                </button>
+
+                <button class="category" data-category="Kubernetes">
+                    Kubernetes
+                </button>
+
+                <button class="category" data-category="AWS">
+                    AWS
+                </button>
+
+                <button class="category" data-category="Docker">
+                    Docker
+                </button>
+
+                <button class="category" data-category="Linux">
+                    Linux
+                </button>
+
+                <button class="category" data-category="CI/CD">
+                    CI/CD
+                </button>
+
+                <button class="category" data-category="Monitoring">
+                    Monitoring
+                </button>
+
+                <button class="category" data-category="Other">
+                    Other
+                </button>
+
+                <div class="statistics">
+                    <div>
+                        <h3 id="fileCount">0</h3>
+                        <p>Saved Files</p>
+                    </div>
+
+                    <div>
+                        <h3 id="storageUsed">0 B</h3>
+                        <p>Storage Used</p>
+                    </div>
+                </div>
+
+            </aside>
+
+            <!-- Main Content -->
+            <section class="content">
+
+                <!-- Upload Section -->
+                <div class="upload-area" id="dropArea">
+
+                    <h2>Upload Your DevOps Notes</h2>
+
+                    <p>
+                        Upload PDF, DOCX, TXT, YAML, JSON,
+                        images and other files.
+                    </p>
+
+                    <label for="fileInput" class="upload-button">
+                        Choose Files
+                    </label>
+
+                    <input
+                        type="file"
+                        id="fileInput"
+                        multiple
+                        hidden
+                    >
+
+                    <p class="small-text">
+                        You can also drag and drop files here.
+                    </p>
+
+                </div>
+
+                <!-- Notes Display -->
+                <div class="notes-heading">
+                    <h2>Your Notes</h2>
+
+                    <span id="resultCount">0 files</span>
+                </div>
+
+                <div id="notesList" class="notes-grid">
+
+                    <p class="empty">
+                        No notes uploaded yet.
+                    </p>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <!-- Preview Window -->
+    <dialog id="previewDialog">
+
+        <div class="dialog-header">
+
+            <h2 id="previewTitle">File Preview</h2>
+
+            <button id="closePreview">
+                Close
+            </button>
+
+        </div>
+
+        <div id="previewContent" class="preview-content"></div>
+
+    </dialog>
+
+    <footer>
+        DevOps Notes Vault | Personal Learning Project
+    </footer>
+
+    <!-- Connect JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
