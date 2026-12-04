@@ -1,0 +1,49 @@
+
+name: DevOps Notes Vault CI-CD
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  test-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download source code
+        uses: actions/checkout@v6
+
+      - name: Check required application files
+        run: |
+          test -f index.html
+          test -f style.css
+          test -f script.js
+          echo "All required files are present"
+
+      - name: Check HTML file
+        run: |
+          grep -qi "</html>" index.html
+          echo "HTML check passed"
+
+      - name: Check JavaScript file
+        run: |
+          test -s script.js
+          echo "JavaScript file is not empty"
+
+      - name: Deploy to Netlify
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+        run: |
+          npx --yes netlify-cli deploy \
+            --prod \
+            --dir . \
+            --no-build \
+            --site "$NETLIFY_SITE_ID" \
+            --auth "$NETLIFY_AUTH_TOKEN"
